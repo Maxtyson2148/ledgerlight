@@ -1,0 +1,24 @@
+<svg viewBox="0 0 520 286" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="paper" x1=".15" y1="0" x2=".9" y2="1"><stop stop-color="#fcfffa"/><stop offset="1" stop-color="#d0eddd"/></linearGradient>
+  <linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#51b99c"/><stop offset="1" stop-color="#22826b"/></linearGradient>
+  <linearGradient id="seal" x1=".1" y1="0" x2=".8" y2="1"><stop stop-color="#e3fda8"/><stop offset="1" stop-color="#a3ebaa"/></linearGradient>
+  <filter id="shadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#001b18" flood-opacity=".28"/></filter>
+  <path id="star" d="M0 -13Q1 -1 12 0Q1 1 0 13Q-1 1 -12 0Q-1 -1 0 -13" fill="#d5f8b7"/>
+ </defs>
+ <g stroke="#96efc8" opacity=".18"><circle cx="282" cy="158" r="132"/><circle cx="282" cy="158" r="176"/><circle cx="282" cy="158" r="220"/><path d="M16 225 505 81M89 51l407 179" stroke-dasharray="3 7"/></g>
+ <g filter="url(#shadow)">
+ <g transform="rotate(-14 261 144)"><rect x="163" y="47" width="151" height="191" rx="11" fill="url(#back)" stroke="#87d2b3"/><path d="M182 74h66m-66 13h92m-92 32h103m-103 17h103m-103 17h103m-103 17h103" stroke="#9ddbc2" stroke-width="6" stroke-linecap="round" opacity=".65"/></g>
+ <g transform="rotate(9 276 143)">
+  <path d="M219 36h110l32 32v157a10 10 0 0 1-10 10H219a10 10 0 0 1-10-10V46a10 10 0 0 1 10-10Z" fill="url(#paper)"/>
+  <path d="M329 36v24q0 8 8 8h24" fill="#a4d7c4"/>
+  <path d="M230 67h41" stroke="#207e65" stroke-width="10" stroke-linecap="round"/>
+  <path d="M228 84h67m-67 12h38M228 187h27m-27 13h57" stroke="#a0cdbb" stroke-width="5" stroke-linecap="round"/>
+  <rect x="225" y="113" width="118" height="53" rx="4" fill="#bfe3d3"/>
+  <path d="M235 124h43m28 0h24m-95 13h29m42 0h24m-95 13h40m31 0h24" stroke="#579882" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ </g>
+ <g filter="url(#shadow)"><circle cx="349" cy="200" r="46" fill="#529b74"/><circle cx="349" cy="196" r="46" fill="url(#seal)" stroke="#ebffcd" stroke-width="2"/><circle cx="349" cy="196" r="37" stroke="#619b68" stroke-opacity=".42"/><path d="m330 196 13 13 24-27" stroke="#125441" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <use href="#star" x="115" y="116"/><use href="#star" x="409" y="78"/><use href="#star" transform="translate(152 210) scale(.6)"/><use href="#star" transform="translate(428 108) scale(.45)"/>
+ <circle cx="108" cy="175" r="3" fill="#7cc8a8"/><circle cx="382" cy="43" r="3" fill="#7cc8a8"/>
+</svg>

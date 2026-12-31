@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#083f38">
+  <meta name="description" content="Review supplier invoices in your browser. Local OCR, duplicate detection, editable fields and total checks.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src blob:; connect-src blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Ledgerlight · Invoice inbox</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="icons.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="review.js"></script>
+  <script defer src="reader.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="runtime.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Workspace">
+      <button class="brand" data-action="home"><img src="mark.svg" alt="" width="36" height="36">Ledgerlight</button>
+      <span class="divider"></span><span class="subbrand">Accounts payable</span>
+      <span class="push"></span>
+      <button data-action="privacy" class="privacy"><span data-icon="ShieldCheck"></span>Local processing</button>
+      <span class="divider"></span>
+      <button data-action="help" class="help"><span data-icon="CircleHelp"></span><span>Guide</span></button>
+    </nav>
+  </header>
+  <main id="main" class="wrap" tabindex="-1"><noscript>Enable JavaScript in your browser to read invoices locally.</noscript></main>
+  <input type="file" id="picker" multiple hidden accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/jpeg,image/png">
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <div id="overlay" hidden>Drop files to add them to the inbox</div>
+</body>
+</html>
