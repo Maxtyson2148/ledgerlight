@@ -49,6 +49,13 @@ function privacy(){
   <p>${storageOK?stored.length+' saved fingerprints.':'Storage unavailable. Checking only this inbox.'}</p></div>
   ${btn('forget','Clear duplicate history','Trash2','btn danger',stored.length?'':'disabled')}`)
 }
+function shortcuts(){
+  if(location.protocol!=='https:' || document.documentElement.hasAttribute('data-portable'))return ''
+  return `<div class="actions shortcuts">
+    <a class="link" href="demo.mp4" target="_blank" rel="noopener">${icon('Play',15)} Watch demo</a>
+    <a class="btn small" href="https://github.com/Maxtyson2148/ledgerlight/releases/download/v1.0.0/Ledgerlight.html" rel="noreferrer">${icon('Download',16)} Offline app</a>
+  </div>`
+}
 function status(r){
   if(r.error)return 'Failed'
   if(!r.data || r.pending)return 'Reading'
@@ -91,7 +98,7 @@ function home(){
   main.className='wrap'
   main.innerHTML=`<div class="between heading"><div><h1>Invoice inbox</h1>
   <p>${empty?'Extract invoice details and catch discrepancies before payment.':'Review extracted data and resolve flagged invoices.'}</p></div>
-  ${empty?'':`<div class="actions">${btn('samples','Samples','Files') }${btn('pick','Add invoices','Plus','btn primary')}</div>`}</div>
+  ${empty?shortcuts():`<div class="actions">${btn('samples','Samples','Files') }${btn('pick','Add invoices','Plus','btn primary')}</div>`}</div>
   ${empty?`<section class="drop" aria-label="Upload invoices">
     <img class="papers" src="papers.svg" alt="">
     <div class="intro"><span class="eyebrow">${icon('ScanLine',17)} AI INVOICE READER</span>
@@ -174,7 +181,7 @@ async function processNext(){
   }finally{working=false}
 }
 function openRecord(r){
-  if(!r?.data||r.pending)return
+  if(!r?.data||r.pending||r.error)return
   current=r;page=0;zoom=1;textView=false
   if(!r.status)r.confirmed=false
   detail()
@@ -329,7 +336,7 @@ document.addEventListener('click',async e=>{
     case 'minus':case 'plus':case 'fit':
       zoom=action==='fit'?1:zoom+(action==='plus'?0.25:-0.25);viewer();break
     case 'jump': {
-      const key=target==='duplicate'?'number':target==='scan'?'vendor':target
+      const key=target==='duplicate'?'number':['scan','document'].includes(target)?'vendor':target
       const dest=$('[data-key="'+key+'"]')||$('[data-field="'+key+'"]')
       dest?.scrollIntoView({block:'center'});dest?.focus({preventScroll:true});break
     }
@@ -357,7 +364,7 @@ document.addEventListener('input',async e=>{
   if(t.id==='search'){query=t.value;table();return}
   if(!r||r.status==='reviewed')return
   if(t.id==='confirm'){r.confirmed=t.checked;updateChecks();$('#confirm').focus({preventScroll:true});return}
-  if(t.id==='note'){r.note=t.value;updateChecks();return}
+  if(t.id==='note'){r.note=t.value;r.confirmed=false;updateChecks();return}
   const {key,index,col}=t.dataset
   if(!key)return
   if(col)r.data.items[index][col]=t.value

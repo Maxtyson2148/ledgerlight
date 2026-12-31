@@ -8,7 +8,14 @@ const {strict:assert}=require('node:assert')
 const path=require('node:path')
 const frames=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'ledgerlight-'))
 const types={'.js':'text/javascript','.html':'text/html','.css':'text/css','.svg':'image/svg+xml'}
+const portable=path.join(frames,'Ledgerlight.html')
+execFileSync(process.execPath,['portable.cjs',portable])
 const server=http.createServer((req,res)=>{
+  if(req.url==='/portable'){
+    res.writeHead(200,{'Content-Type':'text/html'})
+    res.end(fs.readFileSync(portable))
+    return
+  }
   const name=req.url==='/'?'index.html':req.url.slice(1)
   if(!/^[a-z.-]+$/.test(name)||!types[path.extname(name)]||!fs.existsSync(name)){
     res.writeHead(404);res.end();return
@@ -24,6 +31,7 @@ async function main(){
     p.setDefaultTimeout(45000)
     p.on('pageerror',e=>console.error(e.message))
     await p.goto('http://127.0.0.1:'+server.address().port+'/')
+    await p.addStyleTag({content:'body{padding-bottom:130px}'})
     const manifest=[]
     let count=0,seconds=0
     async function capture(title,caption,sec=9,selector=''){
@@ -119,6 +127,16 @@ async function main(){
     fs.writeFileSync(path.join(frames,'frames.txt'),manifest.join('\n'))
     execFileSync(process.env.FFMPEG||'ffmpeg',['-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',path.join(frames,'frames.txt'),'-vf','fps=10,format=yuv420p','-c:v','libx264','-preset','fast','-crf','17','-movflags','+faststart','demo.mp4'])
     console.log('Duration',seconds,'seconds. Bytes',fs.statSync('demo.mp4').size)
+    const offline=await browser.newPage({viewport:{width:390,height:844}})
+    await offline.goto('http://127.0.0.1:'+server.address().port+'/portable')
+    await offline.context().setOffline(true)
+    await offline.getByRole('button',{name:'Try a sample'}).click()
+    await offline.getByText('Ready to review',{exact:true}).waitFor({timeout:60000})
+    assert.equal(await offline.locator('[data-key="number"]').inputValue(),'HBR-2048')
+    assert.equal(await offline.locator('[data-key="total"]').inputValue(),'572.00')
+    assert.match(await offline.locator('#source').innerText(),/OCR confidence [1-9]/)
+    assert.ok(await offline.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth))
+    console.log('Offline portable build passes mobile PDF, neural OCR, fields and width checks.')
   }finally{await browser.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close())

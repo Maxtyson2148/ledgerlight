@@ -48,7 +48,7 @@ globalThis.Review = (() => {
   function extract(lines) {
     const data=Object.fromEntries(Object.keys(labels).map(k=>[k,'']))
     data.items=[]
-    const evidence={}, warnings=[], codes=new Set(), taxParts=new Map()
+    const evidence={}, warnings=[], holds=[], codes=new Set(), taxParts=new Map()
     let inside=false, firstName=null, guessed=false, page=-1
     function warn(key,message) {
       if (!warnings.some(w=>w.message===message)) warnings.push({key,message})
@@ -61,6 +61,9 @@ globalThis.Review = (() => {
     for (const line of lines) {
       const s=line.text.trim().replace(/[|]+/g,' ').replace(/\s+/g,' ').slice(0,1500)
       if(!s) continue
+      if (/^(?:credit (?:memo|note)|pro[ -]?forma|quotation|void(?:ed)?|cancelled|paid in full)\b/i.test(s)
+          && !holds.some(h=>h.key==='document'))
+        holds.push({key:'document',message:'This may be a credit, quote, void or paid document. Refer it for separate review.'})
       if(page!==line.page) { inside=false;page=line.page }
       for(const m of s.matchAll(codePattern)) {codes.add(m[1]);set('currency',m[1],line)}
       for(const [symbol,code] of [['£','GBP'],['€','EUR'],['₹','INR']])
@@ -84,7 +87,7 @@ globalThis.Review = (() => {
         if(date) set(key,date.value,line)
       }
       if(headers.test(s)){inside=true;continue}
-      const last=money(s.match(tailAmount)?.[1])
+      const last=money(s.replace(codePattern,'').trim().match(tailAmount)?.[1])
       if(/^(?:sub[\s-]*total|net (?:amount|total)|taxable (?:amount|value))\b/i.test(s)) {
         inside=false;set('subtotal',last,line);continue
       }
@@ -121,7 +124,9 @@ globalThis.Review = (() => {
       if(parts.length>1) warn('tax','Combined taxes. Check each tax line against the invoice.')
     }
     if(codes.size>1) warn('currency','Multiple currency codes appear in this document.')
-    return {data,evidence,warnings,guessed}
+    if(warnings.some(w=>w.key==='number' && w.message.startsWith('Conflicting')))
+      holds.push({key:'number',message:'Multiple invoice numbers found. Request one invoice per file.'})
+    return {data,evidence,warnings,holds,guessed}
   }
   function normalize(value){
     return String(value).normalize('NFKC').toUpperCase().replace(/[^\p{L}\p{N}]/gu,'')
@@ -136,7 +141,7 @@ globalThis.Review = (() => {
       ((record.hash && other.hash===record.hash) || (key(record.data) && key(other.data)===key(record.data))))
   }
   function validate(record,queue=[]) {
-    const d=record.data, problems=[], warnings=[...(record.warnings||[])]
+    const d=record.data, problems=[...(record.holds||[])], warnings=[...(record.warnings||[])]
     const fail=(key,message)=>problems.push({key,message})
     const duplicate=duplicateOf(record,queue)
     if (duplicate||record.remembered) fail('duplicate',duplicate?'Matches '+duplicate.name+' in this inbox.':'Matches a reviewed invoice saved in this browser.')

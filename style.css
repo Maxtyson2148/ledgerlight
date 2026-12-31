@@ -194,3 +194,7 @@ main{padding-top:29px}.heading{margin-bottom:20px}.heading p{font-size:14px;max-
 .toolbar .link svg{display:none}.itemHead{font-size:10px}.tab em{display:none}.tool{width:26px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.shortcuts{gap:18px}
+.shortcuts a{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600}
+.shortcuts .btn{color:var(--deep)}
+@media(max-width:620px){.shortcuts{gap:14px}.shortcuts a{font-size:13px}.shortcuts .btn{background:none;min-height:32px;padding:0 10px}.heading:has(.shortcuts){gap:12px}}

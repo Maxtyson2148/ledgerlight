@@ -134,9 +134,8 @@ globalThis.Reader = (() => {
         const pdf=await adapter.pdf()
         const task=pdf.getDocument({data:bytes.slice(),isEvalSupported:false,useSystemFonts:true,
           useWasm:false,enableXfa:false,maxImageSize:32000000,stopAtErrors:true})
-        task.onPassword=()=>task.destroy()
         try {doc=await task.promise}
-        catch {throw Error('Cannot open this PDF. Check for damage or password protection.')}
+        catch {await task.destroy().catch(()=>{});throw Error('Cannot open this PDF. Check for damage or password protection.')}
         if(doc.numPages>6)throw Error('Maximum six pages per invoice. No partial data was accepted.')
       }
       const count=doc?.numPages||1

@@ -109,3 +109,16 @@ test('Long PDFs are rejected without partially reviewing one',async()=>{
   const adapter={pdf:()=>({getDocument:()=>({promise:Promise.resolve({numPages:7,destroy(){}})})})}
   await assert.rejects(Reader.read(new TextEncoder().encode('%PDF-'),()=>{},adapter),/six pages/)
 })
+test('A credit, void, pro forma or paid document cannot clear the gate',()=>{
+  for(const tag of ['Credit memo','VOID','Pro forma invoice','Paid in full','Quotation']){
+    assert.ok(failures(record([tag,...template])).includes('document'))
+  }
+})
+test('Conflicting invoice numbers must be split before review',()=>{
+  assert.ok(failures(record([...template,'Invoice no: B-426'])).includes('number'))
+})
+test('Amounts can precede or follow an explicit currency',()=>{
+  const r=record([...template.slice(0,-1),'Invoice total: 33.00 GBP'])
+  assert.equal(r.data.total,'33.00')
+  assert.deepEqual(failures(r),[])
+})
