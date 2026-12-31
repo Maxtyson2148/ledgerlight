@@ -1,0 +1,287 @@
+[
+  {
+    "file": "01-harbour.pdf",
+    "data": {
+      "vendor": "Harbour Office Supply",
+      "number": "HBR-2048",
+      "issued": "2026-05-14",
+      "due": "2026-06-13",
+      "currency": "USD",
+      "subtotal": "520.00",
+      "tax": "52.00",
+      "total": "572.00",
+      "items": [
+        {
+          "description": "Recycled copy paper",
+          "qty": "12",
+          "price": "25.00",
+          "amount": "300.00"
+        },
+        {
+          "description": "Archive boxes",
+          "qty": "8",
+          "price": "15.50",
+          "amount": "124.00"
+        },
+        {
+          "description": "Ink cartridges",
+          "qty": "2",
+          "price": "48.00",
+          "amount": "96.00"
+        }
+      ]
+    },
+    "sources": [
+      "PDF text"
+    ],
+    "problems": [],
+    "warnings": []
+  },
+  {
+    "file": "02-reissue.pdf",
+    "data": {
+      "vendor": "HARBOUR OFFICE SUPPLY",
+      "number": "HBR2048",
+      "issued": "2026-05-14",
+      "due": "2026-06-13",
+      "currency": "USD",
+      "subtotal": "520.00",
+      "tax": "52.00",
+      "total": "572.00",
+      "items": [
+        {
+          "description": "Recycled copy paper",
+          "qty": "12",
+          "price": "25.00",
+          "amount": "300.00"
+        },
+        {
+          "description": "Archive boxes",
+          "qty": "8",
+          "price": "15.50",
+          "amount": "124.00"
+        },
+        {
+          "description": "Ink cartridges",
+          "qty": "2",
+          "price": "48.00",
+          "amount": "96.00"
+        }
+      ]
+    },
+    "sources": [
+      "PDF text"
+    ],
+    "problems": [
+      {
+        "key": "duplicate",
+        "message": "Matches 01-harbour.pdf in this inbox."
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "file": "03-park.pdf",
+    "data": {
+      "vendor": "Linden Park Services",
+      "number": "LP-703",
+      "issued": "2026-05-27",
+      "due": "2026-06-26",
+      "currency": "GBP",
+      "subtotal": "600.00",
+      "tax": "120.00",
+      "total": "780.00",
+      "items": [
+        {
+          "description": "Tree inspections",
+          "qty": "3",
+          "price": "140.00",
+          "amount": "420.00"
+        },
+        {
+          "description": "Mulch delivery",
+          "qty": "4",
+          "price": "45.00",
+          "amount": "180.00"
+        }
+      ]
+    },
+    "sources": [
+      "PDF text"
+    ],
+    "problems": [
+      {
+        "key": "total",
+        "message": "Subtotal + tax is 720.00. The invoice shows 780.00."
+      }
+    ],
+    "warnings": [
+      {
+        "key": "number",
+        "message": "OCR read LP for invoice number. Check the PDF visually."
+      }
+    ]
+  },
+  {
+    "file": "04-cleaning.jpg",
+    "data": {
+      "vendor": "Beacon Cleaning Ltd",
+      "number": "BC-3017",
+      "issued": "2026-05-04",
+      "due": "2026-05-18",
+      "currency": "EUR",
+      "subtotal": "280.00",
+      "tax": "56.00",
+      "total": "336.00",
+      "items": [
+        {
+          "description": "Window washing",
+          "qty": "2",
+          "price": "35.00",
+          "amount": "70.00"
+        }
+      ]
+    },
+    "sources": [
+      "OCR"
+    ],
+    "problems": [
+      {
+        "key": "subtotal",
+        "message": "Line items add up to 70.00. Check the subtotal."
+      }
+    ],
+    "warnings": [
+      {
+        "key": "issued",
+        "message": "04/05/2026 was read day first. Confirm the date format."
+      },
+      {
+        "key": "items",
+        "message": "An item row could not be read. Compare the table to the source."
+      },
+      {
+        "key": "scan",
+        "message": "Read from a scan. Verify every digit against the image."
+      }
+    ]
+  },
+  {
+    "file": "05-hardware.pdf",
+    "data": {
+      "vendor": "Shoreline Hardware",
+      "number": "SH-8871",
+      "issued": "2026-07-21",
+      "due": "2026-08-20",
+      "currency": "USD",
+      "subtotal": "300.00",
+      "tax": "24.00",
+      "total": "324.00",
+      "items": [
+        {
+          "description": "Safety cones",
+          "qty": "8",
+          "price": "15.00",
+          "amount": "120.00"
+        },
+        {
+          "description": "Work lights",
+          "qty": "3",
+          "price": "60.00",
+          "amount": "180.00"
+        }
+      ]
+    },
+    "sources": [
+      "OCR"
+    ],
+    "problems": [],
+    "warnings": [
+      {
+        "key": "scan",
+        "message": "Read from a scan. Verify every digit against the image."
+      }
+    ]
+  },
+  {
+    "file": "06-transit.pdf",
+    "data": {
+      "vendor": "Orbit Transit",
+      "number": "",
+      "issued": "2026-12-31",
+      "due": "",
+      "currency": "",
+      "subtotal": "550.00",
+      "tax": "0.00",
+      "total": "550.00",
+      "items": [
+        {
+          "description": "Community shuttle",
+          "qty": "5",
+          "price": "110.00",
+          "amount": "550.00"
+        }
+      ]
+    },
+    "sources": [
+      "PDF text"
+    ],
+    "problems": [
+      {
+        "key": "number",
+        "message": "Check the invoice number with the supplier."
+      },
+      {
+        "key": "currency",
+        "message": "Select the currency. A dollar symbol alone is ambiguous."
+      },
+      {
+        "key": "due",
+        "message": "Enter a valid due date."
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "file": "07-repairs.pdf",
+    "data": {
+      "vendor": "Keystone Works",
+      "number": "KW-901",
+      "issued": "2026-11-30",
+      "due": "2026-12-30",
+      "currency": "INR",
+      "subtotal": "9500.00",
+      "tax": "1710.00",
+      "total": "11210.00",
+      "items": [
+        {
+          "description": "Street light repairs",
+          "qty": "5",
+          "price": "1200.00",
+          "amount": "6000.00"
+        },
+        {
+          "description": "LED fittings",
+          "qty": "10",
+          "price": "350.00",
+          "amount": "3500.00"
+        }
+      ]
+    },
+    "sources": [
+      "PDF text",
+      "PDF text"
+    ],
+    "problems": [],
+    "warnings": [
+      {
+        "key": "tax",
+        "message": "Combined taxes. Check each tax line against the invoice."
+      },
+      {
+        "key": "number",
+        "message": "OCR read ber for invoice number. Check the PDF visually."
+      }
+    ]
+  }
+]

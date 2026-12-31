@@ -1,0 +1,20 @@
+{
+  "name": "ledgerlight",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-local invoice extraction and review",
+  "scripts": {
+    "test": "node tests.cjs",
+    "verify": "node verify.cjs",
+    "samples": "node samples.cjs",
+    "demo": "node record.cjs"
+  },
+  "engines": {"node": ">=22.16"},
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "lucide": "1.8.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "5.6.205",
+    "tesseract.js-core": "7.0.0"
+  }
+}
