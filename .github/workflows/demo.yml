@@ -1,0 +1,52 @@
+name: Check app and record demo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/demo.yml', 'record.cjs']
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node tests.cjs
+      - name: Capture the synthetic walkthrough in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/demo" --ignore-scripts --no-audit playwright-core@1.56.1 @ffmpeg-installer/linux-x64@4.1.0
+          export NODE_PATH="$RUNNER_TEMP/demo/node_modules"
+          export FFMPEG="$NODE_PATH/@ffmpeg-installer/linux-x64/ffmpeg"
+          chmod +x "$FFMPEG"
+          node record.cjs
+          "$FFMPEG" -v error -i demo.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: walkthrough
+          path: demo.mp4
+          retention-days: 2
+  publish:
+    needs: record
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: walkthrough
+      - name: Save the recording
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- demo.mp4
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish verified demo recording" -- demo.mp4
+          git push origin HEAD:main
