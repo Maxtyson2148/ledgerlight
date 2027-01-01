@@ -52,7 +52,7 @@ function privacy(){
 function shortcuts(){
   if(location.protocol!=='https:' || document.documentElement.hasAttribute('data-portable'))return ''
   return `<div class="actions shortcuts">
-    <a class="link" href="demo.mp4" target="_blank" rel="noopener">${icon('Play',15)} Watch demo</a>
+    <a class="link" href="demo.html" target="_blank" rel="noopener">${icon('Play',15)} Watch demo</a>
     <a class="btn small" href="https://github.com/Maxtyson2148/ledgerlight/releases/download/v1.0.0/Ledgerlight.html" rel="noreferrer">${icon('Download',16)} Offline app</a>
   </div>`
 }
