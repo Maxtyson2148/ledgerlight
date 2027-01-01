@@ -30,7 +30,11 @@ The original files and their generation inputs are included. Each example goes t
 - [19 rule and input tests](tests.cjs) cover decimal money, grouping, fractional quantities, date order, leap years, unknown currency, missing fields, duplicate keys and file identity, prior reviews, conflicting numbers, split tax, credit documents, bad signatures and page and byte limits.
 - [Extraction runner](verify.cjs) compares actual document bytes to the offline examples and checks that installed PDF.js and OCR code match the packaged assets. It uses the packaged WASM and English weights. Font rasterisation, JPEG decoding and browser scaling can change OCR, so examine any diff before accepting a new baseline.
 - The live desktop comparison showed the PDF and fields together. A phone-width check showed the preview above the editor. The automated portable test disconnects the browser after loading the self-contained HTML at a width of 390 pixels, then verifies OCR, HBR-2048, 572.00 and page width.
-- The MP4 uses timed browser captures with captions. Reading delays are omitted. There is no voiceover. The automation checks that FFmpeg decodes the finished file.
+- The MP4 uses timed browser captures with captions. Reading delays are omitted. The MP4 itself is silent. The automation checks that FFmpeg decodes the finished file.
+
+## Narration player · 1 January 2027
+
+The [chapter player](https://maxtyson2148.github.io/ledgerlight/demo.html) reads a fixed English script using browser speech. All 21 chapter starts match the 204-second capture schedule. Simulated voice tests covered pause, resume, jumping across chapters, changing speed, disabling speech, a missing speech API and voice errors. The live test verified the video, the jump to the reissue at 1:25, pausing and caption fallback. This in-app browser had no working English voice, so audible speech could not be verified here. The player runs on its own page and leaves the invoice app, the portable edition and the MP4 unchanged.
 
 ## Still unverified
 

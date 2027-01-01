@@ -2,7 +2,7 @@
 
 **Ledgerlight** helps an accounts clerk compare an invoice with extracted data, spot a repeated bill and document a review.
 
-[Open the app](https://maxtyson2148.github.io/ledgerlight/) · [Download the offline app](https://github.com/Maxtyson2148/ledgerlight/releases/download/v1.0.0/Ledgerlight.html) · [Watch the 3 min 24 sec demo](https://maxtyson2148.github.io/ledgerlight/demo.mp4)
+[Open the app](https://maxtyson2148.github.io/ledgerlight/) · [Download the offline app](https://github.com/Maxtyson2148/ledgerlight/releases/download/v1.0.0/Ledgerlight.html) · [Play with device narration](https://maxtyson2148.github.io/ledgerlight/demo.html) · [Captioned MP4](https://maxtyson2148.github.io/ledgerlight/demo.mp4)
 
 **Quick test** — choose **View all 7 → Load all seven** in a fresh browser profile. Open the two Harbour invoices. The second is a different PDF with the same bill number written without a dash. Next, open Linden Park and check why the app holds a clearly printed total.
 
@@ -89,6 +89,8 @@ I supplied the challenge, asked ChatGPT with Codex to build and verify the app, 
 
 First, reproduce the actual duplicate under controlled conditions and agree on a supplier identifier. Then test with clerks on a redacted, independently labelled sample. Measure missed exceptions and false holds before adding new document formats. A production version needs shared duplicate enforcement at posting, access controls, retention policy, a correction trail and purchase-order and receipt matching.
 
-## Demo: [Watch the 3 minute 24 second walkthrough](https://maxtyson2148.github.io/ledgerlight/demo.mp4)
+## Demo: [Watch the 3 minute 24 second walkthrough](https://maxtyson2148.github.io/ledgerlight/demo.html)
+
+Choose **Play with narration** to have an English voice on your device describe the 21 scenes. Use **Narration** to switch voices or turn speech off. Jump to **1:25** to see why the second invoice is blocked. The chapter text and video captions remain available if your browser has no English voice. Only the public demo script is read aloud.
 
 The [MP4 in this repository](demo.mp4) uses captioned browser captures of the working app. It covers intake, the duplicate, a wrong supplier total, missed OCR text, multi-page tax and JSON handoff. [Submission text](SUBMISSION.md) is provided for the application form.

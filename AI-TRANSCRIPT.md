@@ -43,3 +43,15 @@ This is the task conversation through preparation of the submission package. It 
 > I’ve packaged an offline edition as one HTML file and added checks for conflicting invoice numbers, credit notes, and documents marked paid or void. The test suite now has 19 passing checks. I’ll also run the packaged app with the network disconnected at a phone-sized viewport.
 
 > The offline build passed the phone-width test with networking disabled after load. It read the sample PDF, ran OCR, and returned HBR-2048 and 572.00. I also checked the public video played. I’m finishing the README, verification log, transcript, and submission text now.
+
+## Walkthrough follow-up · 1 January 2027
+
+**User**
+
+> Can you make the demo voiced without breaking anything
+
+**ChatGPT with Codex** (selected updates)
+
+> I found 21 captioned scenes in the 3-minute, 24-second demo. I’m timing the English voiceover to those scenes so the numbers and examples match what’s on screen.
+
+> I’m preparing a separate player that can read the walkthrough aloud using the viewer’s device. That keeps the original MP4 and its link intact. I’ll check how it handles pausing, jumping between chapters, and browsers without an English voice.

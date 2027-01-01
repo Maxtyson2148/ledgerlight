@@ -4,12 +4,12 @@ const chapters = [
   [19, "Sort the inbox", "Look at the first three results. One is ready for review, one is a repeat, and the third needs a closer look."],
   [29, "Compare with the original", "Open the first bill. Compare the supplier and both dates with the details printed on the left."],
   [38, "Trace the invoice number", "Click the invoice number. The matching line lights up on the document. Remember that little dash after HBR."],
-  [47, "Check the total", "These three charges come to five hundred and twenty dollars. Add fifty-two in tax, and the total checks out."],
+  [47, "Check the total", "The items total five hundred and twenty dollars. With tax, that comes to five hundred and seventy-two."],
   [57, "Catch a typing error", "Let's change the tax by just one dollar. See the warning? We can't complete the review until the figures agree."],
   [66, "Record a review", "We'll check the source again, fix the entry, and mark it reviewed. That records a decision without sending any money."],
   [76, "Export the evidence", "Download the review as a JSON file. It keeps the first reading alongside your edits, notes, and review time."],
   [85, "Find a duplicate", "Here's the same bill again, with the dash missing. Ledgerlight compares the supplier and the number, ignoring punctuation, and catches the repeat."],
-  [96, "Spot the £60 difference", "The next bill is different. Linden Park wants seven hundred and eighty pounds. The figures only support seven hundred and twenty."],
+  [96, "Spot the £60 difference", "Linden Park billed seven hundred and eighty pounds. The figures add up to just seven hundred and twenty."],
   [106, "Keep the printed amount", "Keep the total exactly as printed. The supplier needs to explain that sixty-pound gap before we take the invoice off hold."],
   [116, "Read a damaged scan", "Now look at this damaged scan. A line cuts across an item, and the date could fall in April or May."],
   [126, "Inspect the extracted text", "Switch to the text view. You can see what the software actually read and spot anything it missed."],
@@ -17,7 +17,7 @@ const chapters = [
   [144, "Check an image-only PDF", "This document looks like an ordinary PDF, but it's a picture. Even when the numbers balance, check the source."],
   [154, "Handle missing details", "Here we have no invoice number or due date. And several currencies use the dollar sign, so we'll leave those fields blank."],
   [164, "Review both pages", "For Keystone, we need both pages. The first covers the repair. The second adds the cost of fittings."],
-  [173, "Add the two taxes", "There are two tax charges of eight hundred and fifty-five rupees each. Together, that's one thousand seven hundred and ten."],
+  [173, "Add the two taxes", "Each tax charge is eight hundred and fifty-five rupees. Together, that’s one thousand seven hundred and ten."],
   [183, "Follow up on exceptions", "Filter the inbox to see what still needs attention. This browser only knows its own review history, so check the council ledger too."],
   [194, "Try Ledgerlight", "Try the samples yourself. There's no sign-up, and no key to enter. Remember to export your review before you refresh."],
 ]
@@ -78,7 +78,6 @@ function read() {
   const estimate = Math.floor((video.currentTime-start) / (ending-start) * words.length)
   const first = resumeWord || (video.currentTime-start < 1 ? 0 : Math.max(0,estimate-1))
   if (first >= words.length || ending-video.currentTime < .65) return
-  stopReading()
   const line = words.slice(first).join(' ').replace('JSON', 'Jason').replace('PDF','P D F').replace('HBR','H B R')
   const message = new SpeechSynthesisUtterance(line)
   const voice = voices.find(v=>v.voiceURI===chooser.value) || voices.find(v=>v.default&&v.localService) ||
@@ -111,7 +110,15 @@ function read() {
   try { speech.speak(message) } catch { unavailable() }
 }
 
+function timestamp(seconds) {
+  return Math.floor(seconds/60) + ':' + String(Math.floor(seconds%60)).padStart(2,'0')
+}
+
 function highlight() {
+  const time = timestamp(video.currentTime)
+  $('elapsed').textContent = time
+  $('timeline').value = Math.floor(video.currentTime)
+  $('timeline').setAttribute('aria-valuetext', time + ' of 3:24')
   let next = chapters.length-1
   while (next >= 0 && chapters[next][0] > video.currentTime) next--
   if (current === next || next < 0) return
@@ -140,7 +147,7 @@ chapters.forEach(([time,title,text],index) => {
   const button = document.createElement('button')
   const at = document.createElement('time')
   const description = document.createElement('small')
-  at.textContent = Math.floor(time/60) + ':' + String(time%60).padStart(2,'0')
+  at.textContent = timestamp(time)
   description.textContent = text
   button.append(at,title,description)
   button.onclick = () => {
@@ -183,6 +190,19 @@ video.addEventListener('error', () => {
   announce('The video could not load. Open the original video below.')
 })
 window.addEventListener('pagehide', () => { video.pause(); stopReading() })
+// Keep the transport below the image so a paused frame's captions stay legible.
+$('timeline').oninput = () => { video.currentTime = Number($('timeline').value) }
+$('expand').hidden = !document.fullscreenEnabled && !video.webkitEnterFullscreen
+$('expand').onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen()
+    else if (document.fullscreenEnabled) await $('player').requestFullscreen()
+    else video.webkitEnterFullscreen()
+  } catch { announce('Full screen is unavailable. You can continue watching here.') }
+}
+video.controls = false
+video.onclick = $('play').onclick
+$('transport').hidden = false
 $('play').disabled = false
 highlight()
 controls()
