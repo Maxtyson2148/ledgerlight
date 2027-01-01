@@ -40,6 +40,12 @@ The first player relied on browser speech, which was unavailable on the test dev
 - Decoded the English AAC track at 48 kHz and checked the spoken explanation against each of the 21 scenes. Audio starts in the opening scene. The final reminder to export finishes before the video ends.
 - The recorder copies the existing audio without re-encoding it. It checks scene boundaries, track length and audio activity in every scene before replacing the video.
 
+## Published video check · 1 January 2027
+
+- Played the deployed video, tested mute and unmute, and jumped to the duplicate at 1:25. The player showed English audio at full volume and no voice picker.
+- Downloaded the file from the public player. It matched the edited master byte for byte. Its SHA-256 is `9a2dc074d02b64981bed764d586b0bf0c0f83a220f19c781f95f27b63b4a2228`.
+- The [recording and offline tests](https://github.com/Maxtyson2148/ledgerlight/actions/runs/53150704202) passed. The new browser capture produced different encoded pictures in 127 frames. Its decoded audio was identical to the master. The release keeps the original pictures with the verified audio track.
+
 ## Still unverified
 
 Real council forms, handwriting, accessibility testing with assistive technology, simultaneous reviewers, production security, real ledger integration and supplier identity checks need a separate pilot. No council data or actual payment was used.
