@@ -2,7 +2,7 @@
 
 **Ledgerlight** helps an accounts clerk compare an invoice with extracted data, spot a repeated bill and document a review.
 
-[Open the app](https://maxtyson2148.github.io/ledgerlight/) · [Download the offline app](https://github.com/Maxtyson2148/ledgerlight/releases/download/v1.0.0/Ledgerlight.html) · [Play with device narration](https://maxtyson2148.github.io/ledgerlight/demo.html) · [Captioned MP4](https://maxtyson2148.github.io/ledgerlight/demo.mp4)
+[Open the app](https://maxtyson2148.github.io/ledgerlight/) · [Download the offline app](https://github.com/Maxtyson2148/ledgerlight/releases/download/v1.0.0/Ledgerlight.html) · [Watch the narrated demo](https://maxtyson2148.github.io/ledgerlight/demo.html) · [MP4 with English audio](https://maxtyson2148.github.io/ledgerlight/demo.mp4)
 
 **Quick test** — choose **View all 7 → Load all seven** in a fresh browser profile. Open the two Harbour invoices. The second is a different PDF with the same bill number written without a dash. Next, open Linden Park and check why the app holds a clearly printed total.
 
@@ -79,7 +79,7 @@ npm run verify
 
 The 19 rule tests need only Node. The second command installs development dependencies for full document verification. The last command processes all seven files and compares with [the recorded baseline](expected.json). Keep original fixtures unchanged for regression testing. To generate fresh synthetic samples in a separate checkout use `npm run samples` with Liberation Sans and Liberation Mono available.
 
-[Chrome automation](.github/workflows/demo.yml) uses the repository’s synthetic files. It checks a downloaded review, verifies the duplicate and discrepancy gates, records the demo and checks the portable HTML with networking disabled after loading at a 390-pixel viewport. [Successful run](https://github.com/Maxtyson2148/ledgerlight/actions/runs/53013357261). The recording job has read access. A separate job can commit only the generated video through its script. Re-run manually under **Actions → Check app and record demo**, or locally with Chrome, FFmpeg and `playwright-core@1.56.1` available to [record.cjs](record.cjs).
+[Chrome automation](.github/workflows/demo.yml) uses the repository’s synthetic files. It checks a downloaded review, verifies the duplicate and discrepancy gates, records the demo and checks the portable HTML with networking disabled after loading at a 390-pixel viewport. [Successful run](https://github.com/Maxtyson2148/ledgerlight/actions/runs/53013357261). The recording job has read access. It reuses the English audio from the checked-in MP4 and tests all 21 scenes before publishing. Keep that file in place when re-recording. A separate job can commit only the generated video through its script. Re-run manually under **Actions → Check app and record demo**, or locally with Chrome, FFmpeg and `playwright-core@1.56.1` available to [record.cjs](record.cjs).
 
 ## How I used AI tools
 
@@ -91,6 +91,6 @@ First, reproduce the actual duplicate under controlled conditions and agree on a
 
 ## Demo: [Watch the 3 minute 24 second walkthrough](https://maxtyson2148.github.io/ledgerlight/demo.html)
 
-Choose **Play with narration** to have an English voice on your device describe the 21 scenes. Use **Narration** to switch voices or turn speech off. Jump to **1:25** to see why the second invoice is blocked. The chapter text and video captions remain available if your browser has no English voice. Only the public demo script is read aloud.
+Press **Play** to hear the walkthrough. English audio and captions are built into the video. Jump to **1:25** to see how the app catches a duplicate despite a missing dash, or **1:36** to investigate a £60 discrepancy. Use **Download MP4 with audio** to watch offline.
 
-The [MP4 in this repository](demo.mp4) uses captioned browser captures of the working app. It covers intake, the duplicate, a wrong supplier total, missed OCR text, multi-page tax and JSON handoff. [Submission text](SUBMISSION.md) is provided for the application form.
+The [MP4 in this repository](demo.mp4) uses real browser captures of the working app. The English voice was generated offline with [Piper](https://github.com/rhasspy/piper/releases/tag/2023.11.14-2) and the Lessac medium voice. Playback does not need a speech engine, browser permission or account. The [original silent recording](https://github.com/Maxtyson2148/ledgerlight/blob/616cd4a85fd03f9b3b74ae111b41da87ea2a7a6c/demo.mp4) remains in the project history. [Submission text](SUBMISSION.md) is provided for the application form.

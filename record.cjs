@@ -32,9 +32,10 @@ async function main(){
     p.on('pageerror',e=>console.error(e.message))
     await p.goto('http://127.0.0.1:'+server.address().port+'/')
     await p.addStyleTag({content:'body{padding-bottom:130px}'})
-    const manifest=[]
+    const manifest=[], starts=[]
     let count=0,seconds=0
     async function capture(title,caption,sec=9,selector=''){
+      starts.push(seconds)
       console.log(title)
       await p.evaluate(({title,caption,selector})=>{
         document.getElementById('caption')?.remove()
@@ -125,7 +126,27 @@ async function main(){
     assert.ok(seconds>=180&&seconds<=300)
     manifest.push('file frame'+count+'.png')
     fs.writeFileSync(path.join(frames,'frames.txt'),manifest.join('\n'))
-    execFileSync(process.env.FFMPEG||'ffmpeg',['-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',path.join(frames,'frames.txt'),'-vf','fps=10,format=yuv420p','-c:v','libx264','-preset','fast','-crf','17','-movflags','+faststart','demo.mp4'])
+    // Keep the English track from the released video. Require the same scene
+    // boundaries so a timing edit cannot silently put the voice out of sync.
+    assert.deepEqual([...starts,seconds],[0,10,19,29,38,47,57,66,76,85,96,106,116,126,135,144,154,164,173,183,194,204])
+    const output=path.join(frames,'walkthrough.mp4')
+    const ffmpeg=(...args)=>execFileSync(process.env.FFMPEG||'ffmpeg',
+      ['-hide_banner','-loglevel','error',...args],{maxBuffer:8*1024*1024})
+    ffmpeg('-y','-f','concat','-safe','0','-i',path.join(frames,'frames.txt'),'-i','demo.mp4',
+      '-map','0:v:0','-map','1:a:0','-vf','fps=10,format=yuv420p','-c:v','libx264',
+      '-preset','fast','-crf','17','-c:a','copy','-movflags','+faststart',output)
+    const pcm=ffmpeg('-i',output,'-map','0:a:0','-ac','1','-ar','8000','-f','s16le','-')
+    assert.ok(Math.abs(pcm.length/16000-seconds)<0.1,'Audio duration mismatch')
+    starts.forEach((start,i)=>{
+      const end=Math.min(pcm.length,(starts[i+1]??seconds)*16000)
+      let voiced=0
+      for(let pos=start*16000;pos<end;pos+=2) if(Math.abs(pcm.readInt16LE(pos))>500) voiced++
+      assert.ok(voiced>8000,'Missing or quiet audio in scene '+(i+1))
+    })
+    console.log('Verified English audio in all',starts.length,'scenes')
+    // Avoid replacing the existing fast-start container for an identical capture.
+    const pictureHash=file=>ffmpeg('-i',file,'-map','0:v:0','-c:v','copy','-f','hash','-hash','sha256','-')
+    if(!pictureHash(output).equals(pictureHash('demo.mp4'))) fs.copyFileSync(output,'demo.mp4')
     console.log('Duration',seconds,'seconds. Bytes',fs.statSync('demo.mp4').size)
     const offline=await browser.newPage({viewport:{width:390,height:844}})
     await offline.goto('http://127.0.0.1:'+server.address().port+'/portable')

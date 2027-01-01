@@ -30,11 +30,15 @@ The original files and their generation inputs are included. Each example goes t
 - [19 rule and input tests](tests.cjs) cover decimal money, grouping, fractional quantities, date order, leap years, unknown currency, missing fields, duplicate keys and file identity, prior reviews, conflicting numbers, split tax, credit documents, bad signatures and page and byte limits.
 - [Extraction runner](verify.cjs) compares actual document bytes to the offline examples and checks that installed PDF.js and OCR code match the packaged assets. It uses the packaged WASM and English weights. Font rasterisation, JPEG decoding and browser scaling can change OCR, so examine any diff before accepting a new baseline.
 - The live desktop comparison showed the PDF and fields together. A phone-width check showed the preview above the editor. The automated portable test disconnects the browser after loading the self-contained HTML at a width of 390 pixels, then verifies OCR, HBR-2048, 572.00 and page width.
-- The MP4 uses timed browser captures with captions. Reading delays are omitted. The MP4 itself is silent. The automation checks that FFmpeg decodes the finished file.
+- The MP4 uses timed browser captures with captions. Reading delays are omitted. The MP4 includes an English AAC audio track. The automation checks that FFmpeg decodes the finished file.
 
-## Narration player · 1 January 2027
+## Embedded English audio · 1 January 2027
 
-The [chapter player](https://maxtyson2148.github.io/ledgerlight/demo.html) reads a fixed English script using browser speech. All 21 chapter starts match the 204-second capture schedule. Simulated voice tests covered pause, resume, jumping across chapters, changing speed, disabling speech, a missing speech API and voice errors. The live test verified the video, the jump to the reissue at 1:25, pausing and caption fallback. This in-app browser had no working English voice, so audible speech could not be verified here. The player runs on its own page and leaves the invoice app, the portable edition and the MP4 unchanged.
+The first player relied on browser speech, which was unavailable on the test device. The [current player](https://maxtyson2148.github.io/ledgerlight/demo.html) uses a single [MP4](demo.mp4) for the picture and sound. The voice selector and all speech synthesis code have been removed.
+
+- Compared all 2,040 H.264 frames, presentation times and durations in the edited master with the original silent capture. All matched. The video is 1440 × 1000 at 10 frames per second and runs for 3 minutes 24 seconds.
+- Decoded the English AAC track at 48 kHz and checked the spoken explanation against each of the 21 scenes. Audio starts in the opening scene. The final reminder to export finishes before the video ends.
+- The recorder copies the existing audio without re-encoding it. It checks scene boundaries, track length and audio activity in every scene before replacing the video.
 
 ## Still unverified
 

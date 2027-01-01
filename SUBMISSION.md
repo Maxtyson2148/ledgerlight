@@ -5,8 +5,8 @@
 | Form field | Entry |
 | --- | --- |
 | Repo link | https://github.com/Maxtyson2148/ledgerlight |
-| Interactive demo with device narration | https://maxtyson2148.github.io/ledgerlight/demo.html |
-| Demo video | https://maxtyson2148.github.io/ledgerlight/demo.mp4 |
+| Interactive demo with chapters | https://maxtyson2148.github.io/ledgerlight/demo.html |
+| Demo video with English audio and captions | https://maxtyson2148.github.io/ledgerlight/demo.mp4 |
 | Other link | https://maxtyson2148.github.io/ledgerlight/ |
 | Development transcript | [AI-TRANSCRIPT.md](AI-TRANSCRIPT.md) |
 | Verification | [VERIFICATION.md](VERIFICATION.md) |

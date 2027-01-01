@@ -55,3 +55,13 @@ This is the task conversation through preparation of the submission package. It 
 > I found 21 captioned scenes in the 3-minute, 24-second demo. I’m timing the English voiceover to those scenes so the numbers and examples match what’s on screen.
 
 > I’m preparing a separate player that can read the walkthrough aloud using the viewer’s device. That keeps the original MP4 and its link intact. I’ll check how it handles pausing, jumping between chapters, and browsers without an English voice.
+
+**User**
+
+> the voice is not there, the narration option doesn't work, remove the narration option with built in voice in the video so users can understand the demo easily
+
+**ChatGPT with Codex** (selected updates)
+
+> I’ll embed an English voice directly in the MP4, remove the device-voice selector, and verify the published audio. I’ll keep the captions, chapters, and original silent recording available.
+
+> The MP4 now contains an English audio track. I listened to every scene and compared all 2,040 video frames with the original. The picture, captions, and timing are unchanged. I’m removing the browser speech controls and making sure future recordings preserve the audio.

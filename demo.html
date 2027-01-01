@@ -13,8 +13,8 @@
 body,p,h1,h2{margin:0}
 header{background:#fff;border-bottom:1px solid var(--line)}
 nav,main{width:min(1260px,92vw);margin:auto}
-nav,.brand,.controls,.play,.info,.heading,.part,.tools{display:flex;align-items:center}
-nav,.controls,.heading,.part,.tools{justify-content:space-between;gap:16px}
+nav,.brand,.play,.info,.heading,.part{display:flex;align-items:center}
+nav,.heading,.part{justify-content:space-between;gap:16px}
 nav{height:68px}
 .brand{color:#0b4038;gap:10px;font-size:22px;font-weight:720;letter-spacing:-1px;text-decoration:none}
 a{color:var(--green);font-weight:600;text-underline-offset:4px}
@@ -31,15 +31,12 @@ h2{font-size:19px}
 .screen,aside{background:white;border:1px solid var(--line);box-shadow:0 5px 18px #11271f05;border-radius:16px;overflow:hidden}
 .screen{min-width:0}
 video{display:block;width:100%;height:auto;max-height:66vh;aspect-ratio:1440/1000;background:#092d28;object-fit:contain}
-.controls{padding:15px 18px;flex-wrap:wrap;gap:12px}
-button,select{border-radius:9px;font:inherit;font-weight:600;cursor:pointer;min-height:42px}
+button{border-radius:9px;font:inherit;font-weight:600;cursor:pointer;min-height:42px}
 button{background:none;border:0;padding:0;text-align:left;color:inherit}
-select{font-size:14px;font-weight:normal;padding:0 10px;background:white;border:1px solid #c7d6cf;max-width:min(215px,65vw);color:inherit}
 .play{justify-content:center;gap:10px;background:var(--green);color:#fff;padding:0 18px}
 .play:hover{background:#084e3e}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid #209f7c;outline-offset:3px}
-.tools{gap:10px;color:#47675e;font-size:14px}
 #status{font-size:13px;color:#50675e;padding:0 18px 14px}
 aside{display:flex;flex-direction:column;height:0;min-height:100%}
 .part{padding:20px;border-bottom:1px solid var(--line)}
@@ -54,50 +51,68 @@ time{font:500 13px/21px ui-monospace,monospace;color:#5b726b}
 #scenes button:not([aria-current=true]) small{display:none}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:18px;color:#597069;font-size:13px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}aside{height:350px;min-height:0}video{max-height:none}main{padding-top:20px}.heading{margin-bottom:16px}nav{height:58px}}
-@media(max-width:540px){.controls{padding:12px}.play,.tools{width:100%}.layout{gap:14px}#status{padding:0 12px 12px}.info{font-size:13px}.brand{font-size:20px}}
-.transport{display:flex;align-items:center;gap:10px;padding:10px 18px 0;font-size:13px;color:#39574e;font-variant-numeric:tabular-nums}
+@media(max-width:540px){.layout{gap:14px}#status{padding:0 12px 12px}.info{font-size:13px}.brand{font-size:20px}}
+.transport{display:flex;align-items:center;gap:10px;padding:14px 17px;font-size:13px;color:#39574e;font-variant-numeric:tabular-nums}
 .transport[hidden],button[hidden]{display:none}
 .transport input{flex:1;min-width:54px;accent-color:#08694f;cursor:pointer}
 #expand{min-height:32px;padding:4px 6px;display:grid;place-items:center}
 #expand:hover{background:#e5f6ec}
 #expand[hidden]{display:none}
-.screen:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#fff;border:0;border-radius:0}
-.screen:fullscreen video{max-height:calc(100dvh - 164px);flex:1;min-height:0}
+.screen:fullscreen,.screen.theatre{display:flex;flex-direction:column;justify-content:center;background:#fff;border:0;border-radius:0}
+.screen:fullscreen video,.screen.theatre video{max-height:calc(100dvh - 80px);flex:1;min-height:0}
 @media(min-width:901px) and (max-height:820px){
   nav{height:54px}main{padding-top:16px}.heading{margin-bottom:14px}
-  h1{font-size:27px}.info{margin-top:4px}video{max-height:clamp(345px,calc(100dvh - 305px),545px)}
-  .controls{padding:8px 18px}#status{padding-bottom:10px}footer{margin-top:11px}
+  h1{font-size:27px}.info{margin-top:4px}video{max-height:clamp(345px,calc(100dvh - 260px),570px)}
+#status{padding-bottom:10px}footer{margin-top:11px}
 }
-@media(max-width:540px){.transport{padding:8px 12px 0}}
+.screen.theatre{position:fixed;inset:0;z-index:10}
+body.expanded{overflow:hidden}
+.transport .play{min-width:110px;color:white;font-size:15px;padding:0 14px}
+.transport input{margin:0;height:32px}
+.transport button:not(.play){display:grid;place-items:center;padding:4px 7px}
+.transport button:not(.play):hover{background:#e5f6ec}
+.transport #volume{flex:0 1 88px}
+#status a{white-space:nowrap}
+#status{color:#8a3b21}
+
+@media(max-width:650px){
+ .transport{padding:10px;gap:7px;flex-wrap:wrap}
+ #timeline{flex:1}
+ .transport #play{order:1;margin-right:auto}
+ .transport #mute,.transport #volume,.transport #expand{order:2}
+ .transport:after{content:"";flex-basis:100%;height:0}
+ .screen:fullscreen video,.screen.theatre video{max-height:calc(100dvh - 120px)}
+}
+@media(max-width:380px){.transport #volume{display:none}}
 </style>
-<script defer src="walkthrough.js?v=78ef63733f5f"></script>
+<script defer src="walkthrough.js?v=bbcd84dbac4c"></script>
 </head>
 <body>
 <header><nav><a class="brand" href="./"><img src="mark.svg" alt="" width="34" height="34">Ledgerlight</a><a href="./">Open app ↗</a></nav></header>
 <main>
 <div class="heading"><div><h1>The invoice that almost got paid</h1>
-<p class="info">Shaik Shoeb <span>·</span> 3 min 24 sec <span>·</span> English</p></div></div>
+<p class="info">Shaik Shoeb <span>·</span> 3 min 24 sec <span>·</span> English audio</p></div></div>
 <div class="layout">
 <section id="player" class="screen" aria-label="Walkthrough">
-<video id="movie" src="demo.mp4" preload="auto" controls playsinline width="1440" height="1000" aria-label="Ledgerlight invoice review with on-screen captions">Watch the <a href="demo.mp4">captioned video</a>.</video>
+<video id="movie" src="demo.mp4?v=9a2dc074d02b" preload="auto" controls playsinline width="1440" height="1000" aria-label="Ledgerlight invoice review with English audio and captions">Watch the <a href="demo.mp4?v=9a2dc074d02b">captioned video</a>.</video>
 <div class="transport" id="transport" hidden>
+<button class="play" id="play" type="button"><span id="symbol" aria-hidden="true">▶</span><span id="label">Play</span></button>
 <span id="elapsed">0:00</span>
 <input id="timeline" type="range" min="0" max="204" step="1" value="0" aria-label="Video position">
 <span>3:24</span>
+<button id="mute" type="button" aria-label="Mute" title="Mute">
+<svg width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path id="cross" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<input id="volume" type="range" min="0" max="100" step="1" value="100" aria-label="Volume">
 <button id="expand" type="button" aria-label="Toggle full screen" title="Full screen">
 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg>
 </button>
 </div>
-<div class="controls">
-<button class="play" id="play" type="button" disabled><span id="symbol" aria-hidden="true">▶</span><span id="label">Play with narration</span></button>
-<div class="tools"><label for="voices">Narration</label><select id="voices" disabled><option value="auto">Device voice</option><option value="off">Off</option></select></div>
-</div>
-<p id="status" role="status">Captions are always visible. Your device reads the walkthrough aloud.</p>
-<noscript><p>Enable JavaScript for narration and chapter navigation.</p></noscript>
+<p id="status" role="status" hidden>Playback interrupted. <a href="demo.mp4?v=9a2dc074d02b">Open the MP4 directly</a></p>
 </section>
 <aside aria-label="Scenes"><div class="part"><h2>Chapters</h2><span id="step"></span></div><div id="scenes"></div></aside>
 </div>
-<footer><span>Seven synthetic invoices · No account needed</span><a href="demo.mp4">Original video with captions ↗</a></footer>
+<footer><span>Seven synthetic invoices · No account needed</span><a href="demo.mp4?v=9a2dc074d02b" download="Ledgerlight-demo.mp4">Download MP4 with audio ↓</a></footer>
 </main>
 </body>
 </html>
