@@ -139,7 +139,12 @@ function highlight() {
 }
 
 async function play() {
-  try { await video.play() }
+  try {
+    const pending = video.play()
+    // Some mobile browsers only permit the first speech request within a tap.
+    if (video.readyState >= 2 && !video.ended) read()
+    await pending
+  }
   catch (error) { if (error.name !== 'AbortError') announce('Playback did not start. Try the original video link below.') }
 }
 
